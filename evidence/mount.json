@@ -1,0 +1,28 @@
+{
+  "protocol": "2025-11-25",
+  "server": {
+    "name": "knolo",
+    "version": "0.2.6"
+  },
+  "status": {
+    "mounts": [
+      {
+        "imageId": "skills",
+        "stateRoot": "sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6",
+        "source": "local",
+        "status": "ready"
+      }
+    ]
+  },
+  "verify": {
+    "results": [
+      {
+        "imageId": "skills",
+        "byteSha256": "551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce",
+        "stateRoot": "sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6",
+        "commitDigest": "sha256-79828a6f155e4059c419f443679e2dc1682c7fb45229e88b42305615b3675588",
+        "valid": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce",
+    "stateRoot": "sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_a325c7b42ec749caae85bacd",
+    "createdAt": "2026-12-25T18:56:15.725Z",
+    "imageId": "skills",
+    "byteSha256": "551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce",
+    "stateRoot": "sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6",
+    "query": "minimum coverage boundary witness",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 5,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "minimum",
+              "phrase": false
+            },
+            {
+              "text": "coverage",
+              "phrase": false
+            },
+            {
+              "text": "boundary",
+              "phrase": false
+            },
+            {
+              "text": "witness",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-3d6b31ad8e544f35492024ef5e9272e67805910bb83879cc70d236b6c70bc08f",
+      "hits": [
+        {
+          "objectId": "sha256-15ceaf0b898fbac1ee68315402fedc734d990860cceedc9ec1579491f2984a58",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-272ccff90bc6ac228b1be9ef78ac0767345cff921db380f8d1eca73ca227dd69"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-3d6b31ad8e544f35492024ef5e9272e67805910bb83879cc70d236b6c70bc08f",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-15ceaf0b898fbac1ee68315402fedc734d990860cceedc9ec1579491f2984a58",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-a7574b5510192f5f9d5362ba53b4a5d8c42d598cb003aa29a180732b1773380e"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-15ceaf0b898fbac1ee68315402fedc734d990860cceedc9ec1579491f2984a58",
+        "start": 0,
+        "end": 1050
+      }
+    ]
+  }
+}

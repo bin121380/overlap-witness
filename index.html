@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Overlap Witness</title>
+<style>*{box-sizing:border-box}html{--ink:#13323a;--sub:#526972;--sea:#137766;--rust:#b45027;--paper:#f3f5f2;--line:#d4dfdc;font-family:Inter,"Segoe UI","Microsoft YaHei UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:15px;font-variant-numeric:tabular-nums}body{margin:0}.wrap{width:min(1180px,94%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.nav,.logo,.actions,.head,.intro,.slideline,.target,footer,.buttonrow,.recalc{display:flex;align-items:center;justify-content:space-between;gap:10px}.nav{min-height:69px}.logo{font-size:20px;font-weight:750;letter-spacing:-.8px}.intro{margin:36px 0 24px;align-items:flex-end;gap:26px}.eyebrow,.overline{color:var(--sea);font-size:12px;font-weight:700;letter-spacing:1.35px;text-transform:uppercase}h1{font-size:clamp(28px,3.05vw,42px);letter-spacing:-1.5px;line-height:1.16;margin:9px 0 8px;overflow-wrap:anywhere}h2{font-size:19px;margin:0;letter-spacing:-.3px}p{margin:0;line-height:1.55}.sub{font-size:15px;color:var(--sub)}.small{font-size:13px;color:var(--sub);margin:6px 0;line-height:1.5}.picker{min-width:209px}.picker select{background-color:#fff}button,input,select{font:inherit;color:inherit;border:1px solid #bfceca;border-radius:8px;padding:9px 12px;background-color:white}button,select,summary,input[type=range]{cursor:pointer}button{font-size:13px;font-weight:650;white-space:nowrap}button:hover{background:#e3efed;border-color:#62958a}button.dark{background:var(--ink);color:white;border-color:var(--ink)}button.dark:hover{background:var(--sea)}button.text{background:none;border:0;color:var(--sea);padding:3px 0}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #68bfa6;outline-offset:2px}label{display:block;font-weight:650;font-size:13px}input,select{display:block;width:100%;margin:6px 0 0;font-size:16px;font-weight:550;min-width:0;padding:9px 10px}input{font-size:19px;line-height:1.2;min-height:41px}input.long{font-size:13px;letter-spacing:-.25px}input[aria-invalid=true]{background:#fff2ec;border-color:var(--rust)}select{font-size:14px;min-height:40px}.workspace{display:grid;grid-template-columns:minmax(315px,.88fr) minmax(0,1.68fr);gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:17px;background:white;overflow:hidden;box-shadow:0 3px 8px #16373805;padding:24px 26px;min-width:0}.form>.head{margin-bottom:8px}.grid{display:grid;gap:11px;margin-top:17px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.scope,.target,.cap{margin-top:19px}.target{font-size:14px}.target input{width:42%;margin:0}.line{border-bottom:1px solid var(--line);margin-top:19px}summary{font-weight:650;font-size:14px;line-height:1.5}summary::marker{color:var(--sea)}.form details{margin-top:17px}.form details summary{font-size:13px;color:var(--sea)}.answer{color:white;margin:-24px -26px 0;padding:22px 27px 24px;background:#123b41}.overline{color:#c1e0d7}.rangeValue{font-size:clamp(34px,4.5vw,66px);line-height:1.07;letter-spacing:-2.4px;font-weight:650;margin:5px 0 8px;overflow-wrap:anywhere}.rangeValue.long{font-size:clamp(22px,2.75vw,37px);letter-spacing:-.7px}.answer p{max-width:680px;font-size:15px;color:#f1f8f6}#status,#worldTotal{border-radius:6px;font-size:13px;font-weight:700;padding:6px 10px;background:#fae8bd;color:#754908}#status[data-type=met],#worldTotal[data-type=met]{background:#d0f5de;color:#0d5d47}#status[data-type=missed],#status[data-type=impossible],#status[data-type=invalid],#worldTotal[data-type=missed]{background:#ffe0d0;color:#873918}#viz,#hold{padding-top:20px}#hold{line-height:1.7}.diagramWrap{overflow:auto;margin-top:15px}.diagram{display:grid;gap:5px;grid-template-columns:28px repeat(7,minmax(50px,1fr));font-size:12px;min-width:420px;text-align:center}.diagram.large{min-width:900px}.col{display:flex;flex-direction:column;align-items:stretch}.pillar{height:102px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:3px;font-weight:700;font-size:15px}.pillar i{display:block;width:56%;border-radius:4px 4px 0 0;background:#347f90}.pair i{background:#d17a43}.all i{background:#10454a}.all{background:#eaf4f1;border-radius:8px}.circles{display:grid;position:relative;grid-template-rows:repeat(3,21px);align-items:center;justify-items:center;border-top:1px solid var(--line);padding:7px 0 2px}.circles i{width:11px;height:11px;border-radius:50%;background:#d6e3e0;z-index:1}.circles i.on{background:#17383f}.circles span{position:absolute;left:calc(50% - 1px);width:2px;background:#17383f}.cellLabel{font-size:12px;color:var(--sub);font-weight:650;padding:3px 0 6px}.slideline{margin-top:14px}.slideline b{font-size:18px;color:var(--sea)}#t{padding:0;margin:1px 0 6px;min-height:25px;accent-color:var(--sea)}.buttonrow{flex-wrap:wrap;justify-content:flex-start;gap:7px}.buttonrow button{padding:7px 11px;font-size:12px}.buttonrow button[aria-pressed=true]{background:#def3ea;color:#105e4b;border-color:#61a492}.recalc{margin:16px 0 -6px;border-top:1px solid var(--line);padding-top:11px;justify-content:flex-start;gap:8px 15px;font-size:12px;color:var(--sub);flex-wrap:wrap}.recalc b{color:var(--sea)}.under{margin:22px 0;background:white;border-radius:12px;border:1px solid var(--line)}.under>details{padding:16px 24px;line-height:1.6}.under>details+details{border-top:1px solid var(--line)}.under p,.under pre,.under #math,.under #evidence{margin:10px 0}#evidence{font-size:13px;overflow-wrap:anywhere}.under pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f6;padding:15px;font:13px/1.65 Consolas,monospace}.under details details{padding:8px 0}.under details details summary{font-size:14px;color:var(--sea)}footer{font-size:12px;color:var(--sub);margin:20px 0 32px}footer span+span{white-space:nowrap}
+@media(max-width:950px){.workspace{grid-template-columns:305px minmax(0,1fr);gap:12px}.panel{padding:20px 17px}.answer{margin:-20px -17px 0;padding:20px 17px}.intro{margin-top:23px}.grid{gap:8px}.wrap{width:95%}}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.intro{align-items:stretch;flex-direction:column;gap:12px}.nav{gap:12px;flex-wrap:wrap;padding:10px 0}.logo{font-size:18px}.logo svg{width:30px;height:30px}.wrap{width:92%}.actions{gap:5px}.actions button{padding:8px}.diagram{min-width:0;grid-template-columns:15px repeat(7,minmax(0,1fr));gap:1px}.cellLabel{font-size:10px}.recalc{gap:7px 12px}.pillar{font-size:14px}.slideline,.head{flex-wrap:wrap}.intro h1{font-size:28px;letter-spacing:-1px}.under>details{padding:14px}.picker{width:100%}footer{align-items:flex-start}.result{scroll-margin-top:12px}.rangeValue{font-size:47px}.rangeValue.long{font-size:25px}}
+@page{size:A4;margin:12mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap{width:100%}body,html{background:#fff;font-size:12px}.actions,.picker,button,.buttonrow,#t,#receipts,.text,.eyebrow{display:none!important}.nav{min-height:40px}.intro{margin:15px 0;display:block}h1{font-size:23px}.workspace{grid-template-columns:33% 1fr;gap:10px}.form,.result{padding:13px}.answer{margin:-13px -13px 0;padding:14px}.grid{margin-top:9px;gap:5px}.grid input,input,select{padding:3px 1px;font-size:12px;min-height:26px}label,summary,.small,.sub,.answer p,.target,#worldTotal,#status{font-size:11px}.rangeValue{font-size:37px}h2{font-size:15px}.diagram{min-width:0;grid-template-columns:18px repeat(7,minmax(0,1fr))}.diagram.large{min-width:0}.diagram.large .pillar{font-size:9px;overflow-wrap:anywhere}.diagramWrap{overflow:visible}.under>details{padding:10px 14px}.under{margin:12px 0}.scope,.target,.cap{margin-top:12px}footer{margin:12px 0;font-size:10px}}
+
+</style></head>
+<body><header><div class="wrap nav">
+<div class="logo"><svg viewBox="0 0 48 42" width="40" height="40" aria-hidden="true"><g fill="none" stroke-width="3.8"><circle cx="16" cy="15" r="11.5" stroke="#cb642d"/><circle cx="32" cy="15" r="11.5" stroke="#197a6c"/><circle cx="24" cy="27" r="11.5" stroke="#173942"/></g></svg>Overlap Witness</div>
+<div class="actions"><button id="language">中文</button><button id="print" data-t="print"></button><button id="save" class="dark" data-t="save"></button></div>
+</div></header><main class="wrap">
+<div class="intro"><div><div class="eyebrow" data-t="eyebrow"></div><h1 id="question"></h1><p data-t="subtitle" class="sub"></p></div>
+<label class="picker"><span data-t="preset"></span><select id="preset"></select></label></div>
+<div class="workspace"><section class="panel form">
+<div class="head"><h2 data-t="counts"></h2><button class="text" id="reset" data-t="reset"></button></div>
+<p class="small" data-t="local"></p>
+<div class="grid three"><label>A<input id="a" inputmode="numeric"></label><label>B<input id="b" inputmode="numeric"></label><label>C<input id="c" inputmode="numeric"></label></div>
+<div class="grid three"><label>A ∩ B<input id="ab" inputmode="numeric"></label><label>A ∩ C<input id="ac" inputmode="numeric"></label><label>B ∩ C<input id="bc" inputmode="numeric"></label></div>
+<label class="scope"><span data-t="scope"></span><select id="scope"><option value="aligned" data-t="aligned"></option><option value="unconfirmed" data-t="unconfirmed"></option><option value="exclusive" data-t="exclusive"></option></select></label>
+<p class="small" data-t="scopeHint"></p>
+<label class="target"><span data-t="target"></span><input id="target" inputmode="numeric"></label>
+<details id="additional"><summary data-t="extra"></summary>
+<div class="grid two"><label><span data-t="tripleMin"></span><input id="tripleMin" inputmode="numeric" placeholder="—"></label><label><span data-t="tripleMax"></span><input id="tripleMax" inputmode="numeric" placeholder="—"></label></div>
+<label class="cap"><span data-t="cap"></span><input id="cap" inputmode="numeric" placeholder="—"></label><p class="small" data-t="capHint"></p></details>
+<div class="line"></div>
+<label class="target"><span data-t="claim"></span><input id="claim" inputmode="numeric" placeholder="—"></label>
+<p class="small" id="claimResult" aria-live="polite"></p>
+</section>
+<section class="panel result">
+<div class="answer" role="status"><div class="head"><span class="overline" data-t="possible"></span><span id="status"></span></div><div class="rangeValue" id="rangeValue"></div><p id="explain"></p></div>
+<div id="viz"><div class="head"><h2 data-t="witness"></h2><span id="worldTotal"></span></div>
+<p class="small" data-t="witnessHint"></p>
+<div class="diagramWrap"><div class="diagram" id="diagram"></div></div>
+<div class="slideline"><label for="t"><span data-t="slider"></span> &nbsp;<b id="amount"></b></label><span class="small" id="limits"></span></div>
+<input id="t" type="range" min="0" max="20" step="1" aria-describedby="limits">
+<div class="buttonrow" id="jump"></div>
+<div class="recalc" id="recalc"></div></div><div id="hold" hidden></div>
+</section></div>
+<section class="under"><details id="method"><summary data-t="method"></summary><div id="math"></div></details>
+<details id="receipts"><summary data-t="proof"></summary><p data-t="proofHint"></p><div id="evidence"></div></details></section>
+<footer><span data-t="footer"></span><span>Apache-2.0 &nbsp; / &nbsp; 1.0</span></footer>
+</main><noscript>Enable local JavaScript to calculate. 请启用浏览器的 JavaScript 以便在本地计算。</noscript>
+<script>"use strict";
+// SPDX-License-Identifier: Apache-2.0
+// No imports. The same code runs in the browser and the Node CLI.
+// Counts stay below 10^12 so every sum and difference is an exact JS integer.
+const LIMIT = 1_000_000_000_000;
+const REQUIRED = ['a','b','c','ab','ac','bc','target'];
+const OPTIONAL = ['cap','tripleMin','tripleMax'];
+const ATOMS = ['aOnly','bOnly','cOnly','abOnly','acOnly','bcOnly','abc'];
+const own = (obj,k) => Object.prototype.hasOwnProperty.call(obj,k);
+const sum = record => Object.values(record).reduce((total,n)=>total+n,0);
+
+function validate(input) {
+  const problem = field => { throw new TypeError(field); };
+  if (input === null || typeof input!=='object' || Array.isArray(input)) problem('record');
+  for (const k of Object.keys(input)) {
+    if (![...REQUIRED,...OPTIONAL,'scope'].includes(k)) problem('unknown');
+  }
+  for (const key of [...REQUIRED,...OPTIONAL]) {
+    if (!own(input,key) && OPTIONAL.includes(key)) continue;
+    if (!own(input,key) || !Number.isSafeInteger(input[key]) || input[key]<0 || input[key]>LIMIT) problem(key);
+  }
+  if (!own(input,'scope') || !['aligned','unconfirmed','exclusive'].includes(input.scope)) problem('scope');
+}
+
+function reconstruct(z) {
+  for (const k of ATOMS) if (!own(z,k) || !Number.isSafeInteger(z[k]) || z[k]<0) throw new TypeError(k);
+  const {aOnly,bOnly,cOnly,abOnly,acOnly,bcOnly,abc} = z;
+  return {
+    a:aOnly+abOnly+acOnly+abc, b:bOnly+abOnly+bcOnly+abc, c:cOnly+acOnly+bcOnly+abc,
+    ab:abOnly+abc, ac:acOnly+abc, bc:bcOnly+abc,
+    unique:ATOMS.reduce((n,k)=>n+z[k],0)
+  };
+}
+
+function buildWitness(x,t) {
+  const {a,b,c,ab,ac,bc}=x;
+  const counts = {
+    aOnly:a-ab-ac+t, bOnly:b-ab-bc+t, cOnly:c-ac-bc+t,
+    abOnly:ab-t, acOnly:ac-t, bcOnly:bc-t, abc:t
+  };
+  const check=reconstruct(counts);
+  if (!['a','b','c','ab','ac','bc'].every(k=>check[k]===x[k])) throw new Error('Broken witness');
+  return {t,unique:sum(counts),counts};
+}
+
+// A missing scope confirmation must never silently authorize a numeric answer.
+// Bound names identify the reports to re-check if the constraints conflict.
+function solve(input) {
+  validate(input);
+  const x={...input};
+  if (x.scope!=='aligned') return {status:'clarify',reason:x.scope};
+  const {a,b,c,ab,ac,bc,target}=x;
+  const base=a+b+c-ab-ac-bc;
+  const lower={zero:0,aOnly:ab+ac-a,bOnly:ab+bc-b,cOnly:ac+bc-c};
+  const upper={abOnly:ab,acOnly:ac,bcOnly:bc};
+  if (own(x,'cap')) upper.cap=x.cap-base;
+  if (own(x,'tripleMin')) lower.tripleMin=x.tripleMin;
+  if (own(x,'tripleMax')) upper.tripleMax=x.tripleMax;
+  const lo=Math.max(...Object.values(lower)), hi=Math.min(...Object.values(upper));
+  const active=(obj,n)=>Object.keys(obj).filter(k=>obj[k]===n);
+  const bounds={lo,hi,lower,upper,from:active(lower,lo),to:active(upper,hi)};
+  if (lo>hi) return {status:'impossible',base,bounds,shortfall:lo-hi};
+  const low=buildWitness(x,lo),high=buildWitness(x,hi);
+  const cut=target-base;
+  const status=lo>=cut?'met':hi<cut?'missed':'unknown';
+  const result={status,base,bounds,low,high,cut,possibleCounts:hi-lo+1};
+  // Adjacent compatible arrangements sit on opposite sides of the target.
+  if (status==='unknown') result.boundary=[buildWitness(x,cut-1),buildWitness(x,cut)];
+  return result;
+}
+
+// A reported total is an assertion to test. Do not use it to tighten the input.
+function assessClaim(input,reported) {
+  if (!Number.isSafeInteger(reported) || reported<0 || reported>3*LIMIT) throw new TypeError('reported');
+  const out=solve(input);
+  if (!out.low) return {status:out.status};
+  const t=reported-out.base;
+  if (t<out.bounds.lo || t>out.bounds.hi) return {status:'contradicted',requiredTriple:t};
+  return {status:out.bounds.lo===out.bounds.hi?'forced':'compatible',witness:buildWitness(input,t)};
+}
+
+
+// SPDX-License-Identifier: Apache-2.0
+// Entirely synthetic test-suite sizes. Pairs are inclusive when scope is aligned.
+const ref={a:50,b:50,c:50,ab:20,ac:20,bc:20,target:100,scope:'aligned'};
+const scenarios=[
+  ['border',ref,'unknown'],
+  ['enough',{...ref,tripleMin:10},'met'],
+  ['ceiling',{...ref,cap:99},'missed'],
+  ['conflict',{...ref,a:10,b:10,c:10,ab:9,ac:9,bc:2,target:12},'impossible'],
+  ['check',{...ref,scope:'unconfirmed'},'clarify'],
+  ['exact',{...ref,a:37,b:43,c:20,ab:7,ac:3,bc:0,target:90},'met'],
+  ['exclusive',{...ref,scope:'exclusive'},'clarify'],
+  ['narrow',{...ref,a:56,b:42,c:56,ab:21,ac:29,bc:17,target:100,tripleMin:12,tripleMax:13},'unknown']
+];
+
+
+const evidence={"notes":{"scope":{"query":"reporting grain","note":"# Check the reporting grain before counting distinct cases\n\nUse this check for three suites, channels or lists. The unit must mean the same thing across all six counts. One benchmark task can have several runs. One account can have several contacts. Settle the entity, key namespace, deduplication window, snapshot and eligibility filter with the owner before doing arithmetic.\n\nAsk whether each pair includes the members in all three sets. In this workflow AB includes ABC. An export labelled “A and B only” excludes ABC. Do not use it as AB. If the owner supplies the exact triple and confirms the exclusive definition, add the triple to each exclusive pair once before re-entering the data. A blank pair is unknown. Zero means the owner actually counted none.\n\nReturn CLARIFY for conflicting snapshots, unresolved definitions, counts of impressions, estimates, rounded percentages or suppressed cells. Request one consistent aggregate export. Do not request the underlying names or contact details.\n\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_5d8d0499d0d94271b59f53fd","byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-464d92d5389c1b1109f516ebe73fa4d4f1b45c7bf705788d027a98720623a75d","pack":{"byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6"}}},"bounds":{"query":"seven disjoint cells","note":"# Bound the hidden triple with seven disjoint cells\n\nAfter scope alignment, let t count the intersection of A, B and C. All three pair counts include t. Define base = A+B+C−AB−AC−BC. The distinct total is base+t. Subtracting the pairs removed a triple member three times after adding that member three times. Add that member back once.\n\nThe cells for A alone, B alone and C alone are A−AB−AC+t, B−AB−BC+t and C−AC−BC+t. The three cells for exactly two sets are AB−t, AC−t and BC−t. The remaining cell is t. Nonnegative counts require\n\n    L = max(0, AB+AC−A, AB+BC−B, AC+BC−C)\n    H = min(AB, AC, BC)\n\nOptional confirmed bounds on t raise L or lower H. A verified population ceiling P for the same scope lowers H to at most P−base. Never substitute the target or an unverified reported total for P.\n\nIf L exceeds H, no arrangement works. Otherwise every integer in [L,H] constructs seven nonnegative cells that add up to base+t. Give the attainable interval [base+L,base+H]. Its midpoint has no special probability.\n\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_932ebfdcee9f403885a93e80","byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-ca50dfb49fd723707ae3f0ec14ccd6483146eea345aec57558e1e621ece86541","pack":{"byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6"}}},"conflict":{"query":"conflicting overlap reports","note":"# Explain conflicting overlap reports with two constraints\n\nPairwise plausibility alone cannot certify the six counts. Compute the strongest lower and upper constraints on the all-three cell. When the lower bound exceeds the upper bound, show one binding constraint on each side and their gap. Stop before issuing a coverage decision.\n\nExample with three ten-task suites. Nine tasks occur in both A and B. Nine occur in both A and C. In A those two groups must share at least eight tasks, because 9+9−10=8. If B and C overlap on only two tasks, all three can share at most two. A gap of six proves a conflict even though no reported pair is larger than its individual sets.\n\nAsk for a new count of the implicated fields under the same definition. The contradiction does not identify which field is wrong. Do not silently change a count by the gap or treat inconsistent inputs as zero coverage.\n\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_28cc4049a9ff47659a83d3d1","byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-5205544db922a19c8f02f345777f833f5725a5cc54fc7bb74466d6c9ccd72976","pack":{"byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6"}}},"decision":{"query":"minimum coverage boundary witness","note":"# Answer a minimum coverage question with a boundary witness\n\nGiven an attainable all-three interval [L,H] and distinct total base+t, a target K means “at least K”. Set cut = K−base. Return MET when L is at least cut. Return MISSED when H is below cut. Equality passes. Otherwise return UNKNOWN and ask just one aggregate question: “Are at least cut cases in all three suites?” A confirmed lower or upper bound can decide this without collecting identifiers.\n\nWith 50 cases per suite and 20 in each inclusive pair, the base is 90 and the triple can be 0 through 20. For a target of 100, construct the two adjacent allocations t=9 and t=10. The first has 19 in each single-only cell, 11 in each pair-only cell and 9 in all three. The second has 20 in each single-only cell, 10 in each pair-only cell and 10 in all three.\n\nBoth reconstruct all six reports. They cover 99 and 100 distinct cases respectively. Show both when a reviewer asks why the original totals cannot settle the decision.\n\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_a325c7b42ec749caae85bacd","byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-a9404d49e839a9b7b1f560864316890e6e723da7cfd793c469d8312001a241eb","pack":{"byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6"}}},"claim":{"query":"compatible headline forced total","note":"# Separate a compatible headline from a forced total\n\nTreat a reported union R as a claim to test against the original six counts. Keep it separate from every trusted constraint. First check the source definitions and feasibility. Compute the triple R−base that would make the headline work.\n\nIf the required triple is outside the feasible interval, the headline is contradicted. If it fits and the interval contains several integers, the headline is merely compatible. Show one feasible alternative total. If the interval contains only that triple, the headline is forced by the supplied counts.\n\nFor 50 per list and 20 per inclusive pair, a headline of 100 requires 10 in all three. It is compatible. A headline of 111 requires 21, which exceeds any of the three pairs. Knowing independently that exactly 10 are shared makes 100 forced. Report the assumption with the conclusion. A verified retrieval proves which rule was retrieved. Separate arithmetic and source checks support the decision.\n\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_0219cc2f7c4345af93fc59cc","byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-979f43cf19d78dd321da9446ff8aa0adef7689e2b1a07a6fa5a856fea40534cf","pack":{"byteSha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6"}}}},"pin":{"sha256":"551cdf8abf0e199d3f75ff3d1838b54af9be9717d8a9665db85537e686dbf6ce","stateRoot":"sha256-d517ab3ffe191fb1229ae66c26cb2ce2ce9d9a6d25119628cc60d3bbd32336a6"}};
+// SPDX-License-Identifier: Apache-2.0
+const el=id=>document.getElementById(id);
+let zh=document.documentElement.lang.startsWith('zh'),old=null;
+const tr=(cn,en)=>zh?cn:en;
+const num=x=>Number(x).toLocaleString('en-US');
+const words={
+print:['打印报告','Print report'],save:['保存输入','Save inputs'],eyebrow:['三组数据去重核算','Three-set coverage check'],
+subtitle:['只需三组总数和两两重叠数。试着移动滑杆，看看同样的输入能产生哪些结果。','Use three totals and three pair counts. Move the slider to explore every possible outcome.'],
+preset:['切换合成示例','Try a synthetic case'],counts:['输入汇总数','Input totals'],reset:['恢复示例','Reset example'],local:['无需名单。所有计算都在本机完成。','Only aggregates are needed. Calculations stay on this device.'],
+scope:['统计口径','Counting rules'],aligned:['口径一致，交集包含三组共有项','Aligned, pairs include all three'],unconfirmed:['时间或统计口径未确认','Scope unconfirmed'],exclusive:['两两重叠不含三组共有项','Pairs exclude all three'],
+scopeHint:['每组内部已去重，使用同一编号体系和统计窗口。零表示已确认没有重叠。','Use one ID system and time window. Deduplicate each list first. Enter zero only for a known zero.'],
+target:['最低覆盖目标','Minimum target'],extra:['补充已核实的约束','Add confirmed constraints'],
+tripleMin:['三组共有数下限','Triple minimum'],tripleMax:['三组共有数上限','Triple maximum'],cap:['总体规模上限','Population ceiling'],
+capHint:['未知时留空。若已知确切共有数，上下限填同一个值。','Leave unknown values blank. For an exact triple, enter the same number twice.'],
+claim:['待核实的去重总数','Reported total'],possible:['可能的去重总数','Attainable distinct totals'],
+witness:['一种可行的分布','One possible allocation'],witnessHint:['七列互不重复。实心点标出该列属于哪些组。','Each column counts a distinct group. Filled dots show which lists it belongs to.'],
+slider:['三组共有数','Common to all three'],method:['怎么算出范围和结论','How the range and decision are calculated'],
+proof:['查看五条规则与 Knolo 检索凭据','Inspect the five rules and their Knolo receipts'],
+proofHint:['下面是随包保存的英文规则和验证输出。查询重放验证检索链路。输入真实性和本页计算需另外核对。','These are stored verification outputs for the published-format image. Replay checks retrieval integrity. Validate inputs and arithmetic separately.'],
+footer:['仅使用本地数据。示例均为合成数据。','Local processing only. All examples use synthetic data.']
+};
+const spec={
+ border:['目标两侧都可行','On the boundary'],enough:['达到最低目标','Target guaranteed'],ceiling:['总体上限不足','Population ceiling'],conflict:['汇总数相互矛盾','Conflicting reports'],check:['统计口径待确认','Check the scope'],exact:['唯一确定的结果','An exact answer'],exclusive:['交集统计不一致','Exclusive pairs'],narrow:['只差一项','One apart'],custom:['自定义输入','Custom inputs']
+};
+const statuses={met:['确认达标','Target met'],missed:['确认未达标','Below target'],unknown:['尚不能确定','Undecided'],clarify:['需核对口径','Check scope'],impossible:['数据矛盾','Inconsistent'],invalid:['请检查输入','Check inputs']};
+const around={zero:['非负约束','Nonnegativity'],aOnly:['只在 A 中','A only'],bOnly:['只在 B 中','B only'],cOnly:['只在 C 中','C only'],abOnly:['A 与 B 交集','A ∩ B'],acOnly:['A 与 C 交集','A ∩ C'],bcOnly:['B 与 C 交集','B ∩ C'],cap:words.cap,tripleMin:words.tripleMin,tripleMax:words.tripleMax};
+function word(x){return x[zh?0:1]}
+function say(id,value){el(id).textContent=value}
+function node(tag,text,cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+let preset='border';
+function locale(){
+  document.documentElement.lang=tr('zh-CN','en');
+  document.title=tr('三组数据去重核算','Distinct coverage')+' · Overlap Witness';
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=word(words[n.dataset.t]));
+  say('language',tr('English','中文'));
+  el('preset').replaceChildren(...Object.entries(spec).map(([id,labels])=>{const opt=node('option',word(labels));opt.value=id;opt.disabled=id==='custom';return opt}));
+  el('preset').value=preset;
+  const info=el('evidence');info.replaceChildren();
+  info.append(node('p','SHA-256  '+evidence.pin.sha256),node('p','stateRoot  '+evidence.pin.stateRoot));
+  for (const [id,detail] of Object.entries(evidence.notes)){
+    const item=node('details','');
+    item.append(node('summary',detail.verify.receiptId.slice(0,8)+'  ·  '+detail.query),node('p',detail.note),node('pre',JSON.stringify({verify:detail.verify,cite:detail.cite},null,2)));
+    info.append(item);
+  }
+}
+function loadCase(name){
+  const data=scenarios.find(([id])=>id===name)[1];preset=name;el('preset').value=preset;
+  for(const k of [...REQUIRED,...OPTIONAL,'scope'])el(k).value=data[k]??'';
+  el('claim').value=name==='border'?'100':'';
+  el('additional').open=OPTIONAL.some(k=>data[k]!==undefined);
+  old=null;render(true);
+}
+function asCount(input,max=LIMIT){
+  const raw=input.value.trim();
+  const valid=/^[0-9]+$/.test(raw)&&Number(raw)<=max;
+  input.setAttribute('aria-invalid',String(!valid));input.classList.toggle('long',raw.length>6);
+  return valid?Number(raw):null;
+}
+function explain(x,r){
+  const n=num(x.target);
+  if (r.status==='clarify') return x.scope==='exclusive'
+    ? tr('请确认三组共有数，再把它分别加回三项“仅两组重叠”数据。','Confirm the triple, then add it back once to each exclusive pair before entering the counts.')
+    :tr('先核实对象、编号、去重方式与时间范围是否一致。','Confirm the entity, identifiers, deduplication rules and reporting window first.');
+  if (r.status==='impossible') return tr('三组共有数必须同时 ≥ '+num(r.bounds.lo)+' 和 ≤ '+num(r.bounds.hi)+'。没有符合条件的分布。','The common count must be both at least '+num(r.bounds.lo)+' and at most '+num(r.bounds.hi)+'. No allocation fits.');
+  if (r.status==='met')return tr('至少覆盖 '+num(r.low.unique)+' 项，达到目标 '+n+'。','Even the minimum of '+num(r.low.unique)+' meets the target of '+n+'.');
+  if (r.status==='missed')return tr('最多覆盖 '+num(r.high.unique)+' 项，距目标还差 '+num(x.target-r.high.unique)+' 项或更多。','At most '+num(r.high.unique)+' can be covered. The shortfall is at least '+num(x.target-r.high.unique)+'.');
+  return tr('要确认是否达到 '+n+' 项，只需再问一个问题。三组共同包含的记录是否至少有 '+num(r.cut)+' 项？','To settle the target of '+n+', ask one question. Are at least '+num(r.cut)+' cases in all three sets?');
+}
+function claim(){
+  const c=el('claim');c.removeAttribute('aria-invalid');
+  if(!old?.r.low||!c.value.trim()){say('claimResult',tr('可选。待核实的总数不会影响计算范围。','Optional. This claim never constrains the range.'));return}
+  const n=asCount(c,3*LIMIT);
+  if(n===null){say('claimResult',tr('请输入 0 到 3 万亿之间的整数。','Use a whole number from 0 to 3 trillion.'));return}
+  const z=assessClaim(old.x,n);
+  const msg=z.status==='contradicted'?tr('与汇总矛盾。需要三组共有 '+num(z.requiredTriple)+' 项，超出可行范围。','Contradicted. A triple of '+num(z.requiredTriple)+' is outside the feasible range.'):z.status==='forced'?tr('这是唯一可能的去重总数。','Forced. This is the only possible total.'):tr('此总数可能成立，前提是三组共有 '+num(z.witness.t)+' 项。','Compatible with '+num(z.witness.t)+' in all three. Other totals also fit.');
+  say('claimResult',msg);
+}
+function draw(){
+  if(!old?.r.low)return;
+  const {x,r}=old;
+  const t=Number(el('t').value);
+  const w=buildWitness(x,t), q=reconstruct(w.counts);
+  const meets=q.unique>=x.target;
+  say('amount',num(t));say('limits',num(r.bounds.lo)+' – '+num(r.bounds.hi));
+  say('worldTotal',tr('情形 ', 'Example ')+num(q.unique)+'  ·  '+(meets?tr('达标','Meets target'):tr('低于目标','Below target')));el('worldTotal').dataset.type=meets?'met':'missed';
+  const diagram=el('diagram');diagram.replaceChildren();
+  const max=Math.max(1,...Object.values(r.low.counts),...Object.values(r.high.counts));
+  diagram.classList.toggle('large',max>=100000);
+  const tags=['A','B','C','AB','AC','BC','ABC'];
+  for(let j=-1;j<tags.length;j++){
+    const ids=tags[j]??'';
+    const c=node('div','','col '+(ids.length===3?'all':ids.length===2?'pair':''));
+    const n=j<0?0:w.counts[ATOMS[j]];
+    const p=node('div',j<0?'':num(n),'pillar');
+    const bar=node('i','');bar.style.height=(n?Math.max(1,74*n/max):0)+'px';p.append(bar);c.append(p);
+    const matrix=node('div','','circles');
+    for(const k of 'ABC')matrix.append(j<0?node('b',k):node('i','',ids.includes(k)?'on':''));
+    if(ids.length>1){
+      const link=node('span','');const id0='ABC'.indexOf(ids[0]);link.style.top=(17+21*id0)+'px';link.style.height=((('ABC'.indexOf(ids.at(-1)))-id0)*21)+'px';matrix.append(link);
+    }
+    const label=j<0?'':ids.length===3?'ABC':tr('仅 '+ids,ids+' only');
+    if(ids)c.setAttribute('aria-label',label+' '+num(n));
+    c.append(matrix,node('div',label,'cellLabel'));diagram.append(c);
+  }
+  const verify=el('recalc');verify.replaceChildren(node('b',tr('反算核对','Rebuilt totals')));
+  for(const k of ['a','b','c','ab','ac','bc']) verify.append(node('span',k.toUpperCase()+' '+num(q[k])));
+  for(const button of el('jump').children)button.setAttribute('aria-pressed',String(Number(button.dataset.triple)===t));
+  el('t').setAttribute('aria-valuetext',num(t)+' / '+num(q.unique));
+}
+function render(fresh=false){
+  const x={scope:el('scope').value};
+  let ok=true;
+  for (const k of [...REQUIRED,...OPTIONAL]) {
+    const input=el(k);
+    if(OPTIONAL.includes(k)&&input.value.trim()===''){input.removeAttribute('aria-invalid');continue}
+    x[k]=asCount(input);if(x[k]===null)ok=false;
+  }
+  const n=x.target==null?'…':num(x.target);
+  say('question',tr('三组数据去重后能达到 '+n+' 项吗？','Do the three sets cover at least '+n+' cases?'));
+  el('save').disabled=!ok;el('print').disabled=!ok;
+  const oldT=Number(el('t').value);
+  const r=ok?solve(x):{status:'invalid'};
+  old=ok?{r,x}:null;
+  const active=!!r.low;
+  el('viz').hidden=!active;el('hold').hidden=active;
+  const status=word(statuses[r.status]);
+  el('status').dataset.type=r.status;say('status',status);
+  const label=active?(r.low.unique===r.high.unique?num(r.low.unique):num(r.low.unique)+' – '+num(r.high.unique)):'—';
+  say('rangeValue',label);el('rangeValue').classList.toggle('long',label.length>13);
+  const message=ok?explain(x,r):tr('必填项不能留空。请输入 0 到 1 万亿的整数，不加千分位。','Fill every required field with a whole number from 0 to 1 trillion, without separators.');
+  say('explain',message);
+  let method=tr('设 t 为三组共有数。先将三组总数相加，减去三个两两交集，再加回 t。七个互斥区域都必须非负。','Let t be the count in all three. Add the three set sizes, subtract the three inclusive pairs, then add t back. All seven cells must be nonnegative.');
+  if(r.bounds)method+=' '+tr('基础值为 ','The base is ')+num(r.base)+tr('。约束下限的因素为 ','. The lower limit follows from ')+r.bounds.from.map(k=>word(around[k])).join(', ')+' (t ≥ '+num(r.bounds.lo)+')'+tr('，约束上限的因素为 ','. The upper limit follows from ')+r.bounds.to.map(k=>word(around[k])).join(', ')+' (t ≤ '+num(r.bounds.hi)+')'+tr('。','.');
+  say('math',method);
+  if(!active){
+    say('hold',r.bounds?tr('请先检查这些约束是否对应同一批数据。','Recheck the following constraints against the same snapshot. ')+ ' '+r.bounds.from.concat(r.bounds.to).map(k=>word(around[k])).join(' / '):tr('口径和必填数字确认后才计算覆盖范围。','Coverage is withheld until the counts and definitions are confirmed.'));
+    claim();return;
+  }
+  const {lo,hi}=r.bounds;
+  el('t').min=lo;el('t').max=hi;el('t').disabled=lo===hi;
+  el('t').value=fresh?(r.boundary?r.cut-1:lo):Math.max(lo,Math.min(hi,oldT));
+  if (el('t').valueAsNumber < lo || el('t').valueAsNumber > hi) el('t').value=String(lo);
+  const jump=el('jump');jump.replaceChildren();
+  const steps=[[lo,tr('最少','Minimum')]];
+  if(r.boundary)steps.push([r.cut-1,tr('差 1 项','One short')],[r.cut,tr('刚好达标','Exact target')]);
+  steps.push([hi,tr('最多','Maximum')]);
+  const set=new Set();
+  for(const [v,label] of steps) {
+    if(set.has(v))continue;set.add(v);
+    const btn=node('button',label+' · '+num(v+r.base));btn.dataset.triple=v;btn.onclick=()=>{el('t').value=v;draw()};jump.append(btn);
+  }
+  draw();claim();
+}
+el('language').onclick=()=>{zh=!zh;locale();render()};
+el('reset').onclick=()=>loadCase('border');
+el('preset').onchange=e=>loadCase(e.target.value);
+el('print').onclick=()=>{const state=el('method').open;el('method').open=true;window.print();el('method').open=state};
+el('save').onclick=()=>{
+  if(!old)return;
+  const anchor=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(old.x,null,2)+'\n'],{type:'application/json'}));
+  anchor.href=url;anchor.download='counts.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+};
+for (const k of [...REQUIRED,...OPTIONAL,'scope']) el(k).oninput=()=>{preset='custom';el('preset').value=preset;render()};
+el('claim').oninput=claim;
+el('t').oninput=draw;
+locale();loadCase('border');
+
+</script></body></html>
+

@@ -1,0 +1,22 @@
+{
+  "name": "overlap-witness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "A Knolo decision pack for counting distinct cases from overlapping suites and aggregate exports.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/overlap.test.mjs",
+    "verify": "node scripts/reproduce.mjs verify",
+    "replay": "node scripts/reproduce.mjs replay"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.4",
+    "@knolo/cli": "6.2.13",
+    "@knolo/core": "6.2.7",
+    "@knolo/mcp": "0.2.6"
+  }
+}

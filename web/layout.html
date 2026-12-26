@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="@@LANG@@"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Overlap Witness</title>
+<style>@@CSS@@</style></head>
+<body><header><div class="wrap nav">
+<div class="logo"><svg viewBox="0 0 48 42" width="40" height="40" aria-hidden="true"><g fill="none" stroke-width="3.8"><circle cx="16" cy="15" r="11.5" stroke="#cb642d"/><circle cx="32" cy="15" r="11.5" stroke="#197a6c"/><circle cx="24" cy="27" r="11.5" stroke="#173942"/></g></svg>Overlap Witness</div>
+<div class="actions"><button id="language">中文</button><button id="print" data-t="print"></button><button id="save" class="dark" data-t="save"></button></div>
+</div></header><main class="wrap">
+<div class="intro"><div><div class="eyebrow" data-t="eyebrow"></div><h1 id="question"></h1><p data-t="subtitle" class="sub"></p></div>
+<label class="picker"><span data-t="preset"></span><select id="preset"></select></label></div>
+<div class="workspace"><section class="panel form">
+<div class="head"><h2 data-t="counts"></h2><button class="text" id="reset" data-t="reset"></button></div>
+<p class="small" data-t="local"></p>
+<div class="grid three"><label>A<input id="a" inputmode="numeric"></label><label>B<input id="b" inputmode="numeric"></label><label>C<input id="c" inputmode="numeric"></label></div>
+<div class="grid three"><label>A ∩ B<input id="ab" inputmode="numeric"></label><label>A ∩ C<input id="ac" inputmode="numeric"></label><label>B ∩ C<input id="bc" inputmode="numeric"></label></div>
+<label class="scope"><span data-t="scope"></span><select id="scope"><option value="aligned" data-t="aligned"></option><option value="unconfirmed" data-t="unconfirmed"></option><option value="exclusive" data-t="exclusive"></option></select></label>
+<p class="small" data-t="scopeHint"></p>
+<label class="target"><span data-t="target"></span><input id="target" inputmode="numeric"></label>
+<details id="additional"><summary data-t="extra"></summary>
+<div class="grid two"><label><span data-t="tripleMin"></span><input id="tripleMin" inputmode="numeric" placeholder="—"></label><label><span data-t="tripleMax"></span><input id="tripleMax" inputmode="numeric" placeholder="—"></label></div>
+<label class="cap"><span data-t="cap"></span><input id="cap" inputmode="numeric" placeholder="—"></label><p class="small" data-t="capHint"></p></details>
+<div class="line"></div>
+<label class="target"><span data-t="claim"></span><input id="claim" inputmode="numeric" placeholder="—"></label>
+<p class="small" id="claimResult" aria-live="polite"></p>
+</section>
+<section class="panel result">
+<div class="answer" role="status"><div class="head"><span class="overline" data-t="possible"></span><span id="status"></span></div><div class="rangeValue" id="rangeValue"></div><p id="explain"></p></div>
+<div id="viz"><div class="head"><h2 data-t="witness"></h2><span id="worldTotal"></span></div>
+<p class="small" data-t="witnessHint"></p>
+<div class="diagramWrap"><div class="diagram" id="diagram"></div></div>
+<div class="slideline"><label for="t"><span data-t="slider"></span> &nbsp;<b id="amount"></b></label><span class="small" id="limits"></span></div>
+<input id="t" type="range" min="0" max="20" step="1" aria-describedby="limits">
+<div class="buttonrow" id="jump"></div>
+<div class="recalc" id="recalc"></div></div><div id="hold" hidden></div>
+</section></div>
+<section class="under"><details id="method"><summary data-t="method"></summary><div id="math"></div></details>
+<details id="receipts"><summary data-t="proof"></summary><p data-t="proofHint"></p><div id="evidence"></div></details></section>
+<footer><span data-t="footer"></span><span>Apache-2.0 &nbsp; / &nbsp; 1.0</span></footer>
+</main><noscript>Enable local JavaScript to calculate. 请启用浏览器的 JavaScript 以便在本地计算。</noscript>
+<script>@@JS@@</script></body></html>
+

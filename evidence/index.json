@@ -1,0 +1,32 @@
+{
+  "scope": {
+    "query": "reporting grain",
+    "objectId": "sha256-dd7130adc32441a3580187ec9fc9b60a5a3db6bd6bdadb47bbf9096121e13936",
+    "path": "notes/scope/SKILL.md",
+    "noteSha256": "8ebbf443f12b3aaf92ff2ff8907c7378db50e0d94c34f9929ca7d47323215664"
+  },
+  "bounds": {
+    "query": "seven disjoint cells",
+    "objectId": "sha256-4636baba8a5e38ab2bf160b596990e8bebc3d78a30ba23eff4483e9b39d3f51d",
+    "path": "notes/bounds/SKILL.md",
+    "noteSha256": "52aba13b61cdccaea84fdbbe33cb4eebf5f0eba89665382c2f9d48dec469a12b"
+  },
+  "conflict": {
+    "query": "conflicting overlap reports",
+    "objectId": "sha256-0fb39db56f3d6e42caf61741f816d7412a19f8232624bf9c852987013b1b2954",
+    "path": "notes/conflict/SKILL.md",
+    "noteSha256": "376ff6caf9383dddaff57476480e4354bb719c87fd7aca1a43721bdf8e91c2fa"
+  },
+  "decision": {
+    "query": "minimum coverage boundary witness",
+    "objectId": "sha256-15ceaf0b898fbac1ee68315402fedc734d990860cceedc9ec1579491f2984a58",
+    "path": "notes/decision/SKILL.md",
+    "noteSha256": "157afd92fc0d00f91bb7cc3f98095823f6af120df1fbc34019691ff6dbaad7ed"
+  },
+  "claim": {
+    "query": "compatible headline forced total",
+    "objectId": "sha256-d54e9253e0c7f98cdd934740970ec7799f105c37ed54da7d939ec70a89990277",
+    "path": "notes/claim/SKILL.md",
+    "noteSha256": "fd1263202ec0cb1678398e092cdd86215e3a846a236cd1e4f33293c30d65327d"
+  }
+}
